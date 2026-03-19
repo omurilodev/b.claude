@@ -62,3 +62,5 @@ const observer = new IntersectionObserver((entries) => {
 }, observerOptions);
 
 reveals.forEach(el => observer.observe(el));
+
+
