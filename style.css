@@ -1,4 +1,16 @@
+@font-face {
+    font-family: 'Asiva'; /* O nome que você vai usar depois */
+    src: url(./fonts/ASIVA-BF66e3f2bb98ff5.ttf);
+    font-weight: 400; /* Peso normal */
+    font-style: normal;
+    font-display: swap; /* Melhora a performance de carregamento visual */
+}
 
+
+
+body{
+  zoom: 0.9;
+}
 
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -15,7 +27,7 @@ a{
     --text: #1A1A18;
     --gold: #8B7355;
     --gold-light: #b09a78;
-    --serif: 'Cormorant Garamond', Georgia, serif;
+    --serif: 'Asiva', Georgia, serif;
     --sans: 'Raleway', sans-serif;
   }
 
@@ -59,7 +71,9 @@ a{
     display: flex; align-items: center; justify-content: center;
     padding: 40px 60px;
     transition: background 0.4s, backdrop-filter 0.4s, padding 0.4s;
+    background: rgba(42, 56, 38, 0.92);
   }
+
   nav.scrolled {
     background: rgba(42, 56, 38, 0.92);
     backdrop-filter: blur(12px);
@@ -113,18 +127,19 @@ a{
   }
   .hero-left {
     display: flex; flex-direction: column;
-    justify-content: flex-end;
-    padding: 120px 60px 80px;
+    justify-content: center;
+    padding: 180px 60px 80px;
     position: relative; z-index: 2;
+    margin-left: 70px;
   }
 
   .hero-bg-text {
     position: absolute;
-    top: 50%; left: -20px;
+    top: 20%; left: -20px;
     transform: translateY(-50%);
     font-family: var(--serif);
     font-size: clamp(120px, 18vw, 280px);
-    font-weight: 300;
+    font-weight: 700;
     color: rgba(255,255,255,0.03);
     letter-spacing: -0.02em;
     white-space: nowrap;
@@ -133,18 +148,23 @@ a{
   }
 
   .hero-headline {
-    font-family: var(--serif);
-    font-size: clamp(40px, 5.5vw, 78px);
-    font-weight: 300;
-    line-height: 1.05;
-    color: var(--cream);
-    letter-spacing: 0.02em;
+    font-family: var(--sans);
+    font-size: 21.5px;
+    text-wrap: nowrap;
+    font-weight: 1000;
+    line-height: 1.3;
+    color: var(--gold-light);
     margin-bottom: 60px;
     position: relative; z-index: 2;
+    font-style: italic;
   }
   .hero-headline em {
-    font-style: italic;
-    color: var(--gold-light);
+    color: var(--white);
+    font-size: 34px;
+    font-weight: 500;
+    font-family: var(--serif);
+    font-style: normal !important;
+    line-height: 1.08 !important;
   }
 
   .hero-services {
@@ -269,7 +289,7 @@ a{
   .manifesto {
     background: var(--cream);
     padding: 130px 60px;
-    text-align: center;
+    text-align: left;
     position: relative;
     overflow: hidden;
   }
@@ -299,7 +319,7 @@ a{
   .manifesto-word {
     display: block;
     font-family: var(--serif);
-    font-size: clamp(28px, 4.5vw, 62px);
+    font-size: 46px;
     font-weight: 300;
     letter-spacing: 0.15em;
     color: var(--text);
@@ -311,7 +331,29 @@ a{
     color: var(--gold);
     letter-spacing: 0.22em;
   }
-  .manifesto-word.italic { font-style: italic; color: var(--gold); }
+ 
+
+  /* LOREM SECTION */
+  .lorem-section {
+    background: var(--white);
+    padding: 80px 60px;
+  }
+  .lorem-box {
+    max-width: 1000px;
+    margin: 0 auto;
+    background: var(--cream);
+    border: 1px solid rgba(139,115,85,0.2);
+    padding: 50px 60px;
+    position: relative;
+  }
+  .lorem-box p {
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    font-weight: 300;
+    line-height: 1.9;
+    color: var(--text);
+    opacity: 0.6;
+  }
 
   /* SERVICES */
   .services {
@@ -702,8 +744,8 @@ a{
 
 .floating-portrait-inner {
   position: absolute;
-  right: 60px;
-  top: -320px; /* sobe para dentro da hero */
+  right: 130px;
+  top: -380px; /* sobe para dentro da hero */
   width: 400px;
   height: 640px;
 }
