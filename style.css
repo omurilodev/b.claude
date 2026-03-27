@@ -331,7 +331,51 @@ a{
     color: var(--gold);
     letter-spacing: 0.22em;
   }
- 
+  /* SERVICOS BACKGROUND SLIDER */
+  .servicos-section .manifesto-word {
+    color: var(--cream);
+  }
+  .servicos-section .manifesto-label {
+    position: relative;
+    z-index: 2;
+  }
+  .servicos-section .manifesto-words {
+    z-index: 2;
+  }
+  .servicos-slider {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .servicos-slide {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    animation: bgSlideFade 25s infinite;
+  }
+  .servicos-slide:nth-child(1) { animation-delay: 0s; }
+  .servicos-slide:nth-child(2) { animation-delay: 5s; }
+  .servicos-slide:nth-child(3) { animation-delay: 10s; }
+  .servicos-slide:nth-child(4) { animation-delay: 15s; }
+  .servicos-slide:nth-child(5) { animation-delay: 20s; }
+
+  @keyframes bgSlideFade {
+    0%   { opacity: 0; }
+    10%  { opacity: 1; }
+    25%  { opacity: 1; }
+    35%  { opacity: 0; }
+    100% { opacity: 0; }
+  }
+
+  .servicos-slider-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(26, 26, 24, 0.7);
+    z-index: 1;
+  }
 
   /* LOREM SECTION */
   .lorem-section {
@@ -389,44 +433,49 @@ a{
     margin: 0 auto;
   }
   .service-card {
-    background: var(--green-light);
-    overflow: hidden;
     position: relative;
+    overflow: hidden;
     cursor: none;
-  }
-  .service-card-img {
-    width: 100%;
     aspect-ratio: 3/4;
-    overflow: hidden;
-    position: relative;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.4s ease;
   }
-  .service-card-img img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.6s ease;
+  .service-card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(26, 26, 24, 0.88) 0%,
+      rgba(26, 26, 24, 0.55) 50%,
+      rgba(26, 26, 24, 0.75) 100%
+    );
+    z-index: 1;
+    transition: background 0.4s ease;
   }
-  .service-card:hover .service-card-img img {
-    transform: scale(1.04);
-  }
-  .service-card-img-placeholder {
-    width: 100%; height: 100%;
-    background: linear-gradient(160deg, #5e6854 0%, #434d3b 100%);
-    display: flex; align-items: center; justify-content: center;
-    transition: transform 0.6s ease;
-  }
-  .service-card:hover .service-card-img-placeholder {
-    transform: scale(1.04);
-  }
-  .service-card-img-placeholder span {
-    font-size: 0.5rem;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    color: rgba(245,240,232,0.15);
+  .service-card:hover .service-card-overlay {
+    background: linear-gradient(
+      to bottom,
+      rgba(26, 26, 24, 0.92) 0%,
+      rgba(26, 26, 24, 0.6) 50%,
+      rgba(26, 26, 24, 0.8) 100%
+    );
   }
   .service-card-body {
-    padding: 28px 30px 36px;
-    border-top: 1px solid rgba(139,115,85,0.25);
+    position: relative;
+    z-index: 2;
+    padding: 32px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+  }
+  .service-card-top {}
+  .service-card-bottom {
+    margin-top: auto;
   }
   .service-card-num {
     font-size: 0.55rem;
@@ -444,10 +493,10 @@ a{
     line-height: 1.3;
   }
   .service-card-text {
-    font-size: 0.72rem;
+    font-size: 0.85rem;
     font-weight: 300;
     line-height: 1.85;
-    color: rgba(245,240,232,0.5);
+    color: rgba(245,240,232,0.8);
   }
 
   /* CASES */
@@ -774,6 +823,21 @@ a{
   transform: rotate(180deg);
 }
 
+.floating-portrait-text {
+  position: absolute;
+  right: 130px;
+  top: 280px;
+  width: 400px;
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--gold);
+  letter-spacing: 0.04em;
+  text-align: left;
+  pointer-events: auto;
+}
+
 /* Responsivo */
 @media (max-width: 768px) {
   .floating-portrait-inner {
@@ -781,5 +845,12 @@ a{
     width: 140px;
     height: 360px;
     top: -180px;
+  }
+  .floating-portrait-text {
+    right: 20px;
+    top: 190px;
+    width: 140px;
+    font-size: 0.7rem;
+    line-height: 1.5;
   }
 }
