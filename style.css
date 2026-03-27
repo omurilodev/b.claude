@@ -373,7 +373,7 @@ a{
   .servicos-slider-overlay {
     position: absolute;
     inset: 0;
-    background: rgba(26, 26, 24, 0.7);
+    background: rgba(26, 26, 24, 0.9);
     z-index: 1;
   }
 
@@ -473,7 +473,6 @@ a{
     justify-content: space-between;
     flex: 1;
   }
-  .service-card-top {}
   .service-card-bottom {
     margin-top: auto;
   }
@@ -826,16 +825,19 @@ a{
 .floating-portrait-text {
   position: absolute;
   right: 130px;
-  top: 280px;
+  top: 272px;
   width: 400px;
   font-family: var(--sans);
   font-size: 0.85rem;
   font-weight: 300;
   line-height: 1.7;
-  color: var(--gold);
+  color: #000;
   letter-spacing: 0.04em;
   text-align: left;
   pointer-events: auto;
+  background-color: var(--white);
+  padding: 30px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
 }
 
 /* Responsivo */
@@ -849,8 +851,9 @@ a{
   .floating-portrait-text {
     right: 20px;
     top: 190px;
-    width: 140px;
+    width: 150px;
     font-size: 0.7rem;
     line-height: 1.5;
+    padding: 15px;
   }
 }
