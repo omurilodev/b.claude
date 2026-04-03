@@ -118,7 +118,7 @@ a{
     display: grid;
     grid-template-columns: 1fr 1fr;
   }
-
+F
   .hero::before {
     content: '';
     position: absolute; inset: 0;
@@ -292,6 +292,7 @@ a{
     text-align: left;
     position: relative;
     overflow: hidden;
+    margin-top: 100px;
   }
   .manifesto-bg {
     position: absolute;
@@ -300,7 +301,7 @@ a{
     font-family: var(--serif);
     font-size: clamp(80px, 16vw, 220px);
     font-weight: 300;
-    color: rgba(44,59,40,0.04);
+    color: rgba(255,255,255, 0.8);
     letter-spacing: 0.1em;
     white-space: nowrap;
     pointer-events: none;
@@ -312,17 +313,18 @@ a{
     color: var(--gold);
     margin-bottom: 50px;
     display: block;
+    margin-left: 80px;
   }
   .manifesto-words {
     position: relative; z-index: 1;
+    margin-left: 80px
   }
   .manifesto-word {
     display: block;
-    font-family: var(--serif);
-    font-size: 46px;
-    font-weight: 300;
-    letter-spacing: 0.15em;
-    color: var(--text);
+    font-family: var(--sans );
+    font-size: 38px;
+    font-weight: 600;
+    color: var(--green) !important;
     line-height: 1.35;
     transition: color 0.3s, letter-spacing 0.3s;
     cursor: default;
@@ -333,7 +335,7 @@ a{
   }
   /* SERVICOS BACKGROUND SLIDER */
   .servicos-section .manifesto-word {
-    color: var(--cream);
+    color: var(--text);
   }
   .servicos-section .manifesto-label {
     position: relative;
@@ -373,7 +375,7 @@ a{
   .servicos-slider-overlay {
     position: absolute;
     inset: 0;
-    background: rgba(26, 26, 24, 0.9);
+    background: rgba(255, 255, 255, 0.8);
     z-index: 1;
   }
 
@@ -382,21 +384,148 @@ a{
     background: var(--white);
     padding: 80px 60px;
   }
-  .lorem-box {
+  .lorem-image {
+    display: block;
+    width: 100%;
     max-width: 1000px;
-    margin: 0 auto;
-    background: var(--cream);
-    border: 1px solid rgba(139,115,85,0.2);
-    padding: 50px 60px;
-    position: relative;
+    height: auto;
+    margin: 20px auto 0;
+    object-fit: contain;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+    
   }
-  .lorem-box p {
-    font-family: var(--sans);
-    font-size: 0.85rem;
+
+  /* ESSÊNCIA ACCORDION SECTION */
+  .essencia-section {
+    display: flex;
+    padding: 20px 60px 80px 60px; /* Reduzi o topo para 20px para subir mais */
+    background-color: var(--white);
+    text-align: left !important;
+    max-width: 1200px;
+    margin: 0 auto;
+    transform: translateX(-90px); /* Meio termo entre -60px e -120px */
+  }
+
+  .essencia-left {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .cultura-images-col {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .cultura-img {
+    width: 220px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 50%;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+  }
+
+  .essencia-right {
+    flex: 1;
+    padding-left: 40px;
+  }
+
+  .essencia-right .manifesto-label {
+    margin-left: 0;
+    margin-bottom: 40px;
+  }
+
+  .accordion-item {
+    position: relative;
+    /* Linha que separa os pilares - movida 5px para a direita e esticada */
+  }
+
+  .accordion-item::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 5px; /* Move a linha 5px para a direita */
+    right: -10px; /* Estica a linha para a direita (além do limite original) */
+    height: 1px;
+    background: rgba(26,26,24,0.1);
+    pointer-events: none;
+  }
+
+  .accordion-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 0;
+    cursor: none;
+    position: relative;
+    z-index: 10;
+  }
+
+  .accordion-header .manifesto-word {
+    margin-bottom: 0;
+    font-family: var(--serif);
+    font-size: 42px;
     font-weight: 300;
-    line-height: 1.9;
-    color: var(--text);
-    opacity: 0.6;
+    transition: letter-spacing 0.3s, color 0.3s;
+    cursor: none;
+    pointer-events: none;
+  }
+
+  .accordion-header:hover .manifesto-word {
+    letter-spacing: 0.1em;
+    color: var(--gold) !important;
+  }
+
+  .accordion-icon {
+    width: 50px;
+    height: auto;
+    object-fit: contain;
+    transition: transform 0.4s ease;
+    pointer-events: none;
+    margin-right: -5px; /* Move o símbolo 5px para a direita sem conflitar com o transform de rotação */
+  }
+
+  .accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease, padding 0.5s ease;
+  }
+
+  .accordion-content p {
+    padding-bottom: 24px;
+    font-size: 0.85rem;
+    line-height: 1.85;
+    color: rgba(26,26,24,0.65);
+    font-family: var(--sans);
+    font-weight: 300;
+  }
+
+  .accordion-item.active .accordion-content {
+    max-height: 300px;
+  }
+
+  .accordion-item.active .accordion-icon {
+    transform: rotate(45deg);
+  }
+
+  .accordion-item.active .manifesto-word {
+    color: var(--gold) !important;
+  }
+
+  @media (max-width: 768px) {
+    .essencia-section {
+      flex-direction: column;
+      padding: 80px 30px;
+    }
+    .essencia-left {
+      display: none;
+    }
+    .essencia-right {
+      padding-left: 0;
+      width: 100%;
+    }
   }
 
   /* SERVICES */
@@ -825,7 +954,7 @@ a{
 .floating-portrait-text {
   position: absolute;
   right: 130px;
-  top: 272px;
+  top: 260px;
   width: 400px;
   font-family: var(--sans);
   font-size: 0.85rem;
